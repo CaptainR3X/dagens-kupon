@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<title>Dagens kupon</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Dagens fodboldodds rangeret efter værdi, med statistik og begrundelser.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dagens kupon"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#c41e30">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170f12);--ink:light-dark(#20141a,#f6ecee);--mut:light-dark(#6d5a61,#b9a3aa);--red:light-dark(#c41e30,#a51c2c);--redt:light-dark(#b3172a,#ff8c95);--line:light-dark(#efbcc1,#573039);--tint:light-dark(#fdeff0,#251519);--pen:light-dark(#1c3bcf,#9db0ff);--pent:light-dark(#fff,#10163a);--ok:light-dark(#1c3bcf,#9db0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-stretch:78%;line-height:1.08;margin:0;font-weight:750;text-wrap:balance}
+h2{font-size:25px}h3{font-size:19px}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}.sec{padding-block:26px}.sec+.sec{border-top:2px solid var(--line)}
+.m{color:var(--mut)}.s{font-size:14px}.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;scrollbar-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.sb{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--red);z-index:10}
+.top{background:var(--red);color:#fff;padding-block:calc(18px + env(safe-area-inset-top,0px)) 20px}
+.top h1{font-size:clamp(32px,9vw,46px)}.top p{margin-top:8px;max-width:44ch}
+.back{min-height:44px;font-weight:650;display:inline-flex;align-items:center;gap:8px;color:#fff}
+.chips{display:flex;gap:8px;margin-top:14px}.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid currentColor;font-weight:650}
+.chips [aria-pressed=true]{background:#fff;color:#b3172a;border-color:#fff}
+.seg{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:6px}.seg button{flex:none;min-height:46px;padding:0 12px;font-weight:650;color:var(--mut);border-bottom:4px solid transparent;margin-bottom:-2px}
+.seg [aria-pressed=true]{color:var(--pen);border-color:var(--pen)}
+.stick{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:4}
+nav.tab{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav.tab a{color:var(--mut);text-decoration:none;text-align:center;font-size:13px;font-weight:650;padding:9px 0 9px;min-height:58px}
+nav.tab svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+nav.tab [aria-current]{color:var(--redt)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:14px 0;border-bottom:1.5px solid var(--line);align-items:center}
+.row b{font-size:17px;line-height:1.2;font-stretch:88%}.row .why{grid-column:1/-1;font-size:14px;color:var(--mut);line-height:1.4}
+.bx{display:flex}.bx i{width:36px;height:36px;border:1.5px solid var(--redt);margin-left:-1.5px;display:grid;place-items:center;font-style:normal;font-weight:650;color:var(--redt);font-size:15px;position:relative}
+.bx i.x::before,.bx i.x::after{content:"";position:absolute;width:40px;height:3.5px;border-radius:3px;background:var(--pen);transform:rotate(43deg)}.bx i.x::after{transform:rotate(-49deg);width:37px}
+.pl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;grid-column:1/-1;align-items:baseline}.pl strong{font-size:19px;font-stretch:80%}
+.tag{font-weight:700;padding:2px 8px;border-radius:3px;border:1.5px solid var(--line)}.tag.g{background:var(--pen);color:var(--pent);border-color:var(--pen)}
+.note{background:var(--tint);padding:14px 16px;border-radius:4px;font-size:15px}
+.btn{min-height:46px;padding:0 18px;border-radius:4px;background:var(--pen);color:var(--pent);font-weight:700}.btn.l{background:none;color:var(--pen);border:2px solid var(--pen)}.btn[disabled]{opacity:.5}
+</style>
+<div class="sb"></div>
+<div id="app"><header class="top"><div class="w"><h1>Dagens kupon</h1><p>Henter kampe, odds og historik …</p></div></header></div>
+<style>
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.big div{background:var(--tint);padding:12px;border-radius:4px}.big strong{display:block;font-size:27px;font-stretch:78%;line-height:1.1}.big span{font-size:13px;color:var(--mut);line-height:1.3;display:block;margin-top:3px}
+ul.r{list-style:none;margin:12px 0 0;padding:0}ul.r li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 0;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.42}
+ul.r .k{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--line);color:var(--mut)}ul.r .p .k{background:var(--pen);border-color:var(--pen);color:var(--pent)}ul.r .n .k{background:var(--red);border-color:var(--red);color:#fff}
+.cmp{display:grid;grid-template-columns:54px 1fr 54px;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1.5px solid var(--line)}.cmp span{grid-column:1/-1;text-align:center;font-size:14px;color:var(--mut)}.cmp b:last-of-type{text-align:right}
+.bar{display:flex;height:10px;gap:3px}.bar i{background:var(--red);border-radius:2px}.bar i+i{background:var(--pen)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;text-align:right;color:var(--mut);font-weight:600;padding:6px 4px;line-height:1.2;vertical-align:bottom}td{padding:9px 4px;border-top:1.5px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}td button{font-weight:650;min-height:28px}
+.in{width:74px;min-height:44px;border:1.5px solid var(--mut);border-radius:4px;background:var(--bg);text-align:center;font-size:16px;padding:0 4px}
+.hm{display:grid;grid-template-columns:24px repeat(6,1fr);gap:3px;margin-top:12px;font-size:13px;text-align:center}.hm>*{min-height:38px;display:grid;place-items:center;border-radius:2px}
+.f{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:3px;font-weight:750;font-size:13px;margin-right:3px;border:1.5px solid var(--line)}.f.V{background:var(--pen);color:var(--pent);border-color:var(--pen)}.f.T{background:var(--red);color:#fff;border-color:var(--red)}
+.hb{display:grid;grid-template-columns:104px 1fr 92px;gap:8px;align-items:center;padding:6px 0;font-size:14px}.hb .t{height:20px;position:relative;background:linear-gradient(var(--mut),var(--mut)) 45% 0/1.5px 100% no-repeat}.hb .t i{position:absolute;top:2px;bottom:2px;border-radius:2px}
+svg.ch{display:block;width:100%;height:230px;margin-top:10px}svg text{fill:var(--mut);font-size:13px;font-family:inherit}
+form.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}form.g label{font-size:14px;color:var(--mut)}form.g input{display:block;width:100%;min-height:46px;border:1.5px solid var(--mut);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;margin-top:3px}form.g .a{grid-column:1/-1}
+a{color:var(--pen)}
+</style>
+<nav class="tab" aria-label="Menu"></nav>
+<script src="engine.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n1=(v,d=1)=>(+v).toFixed(d).replace('.',','),pc=(v,d=0)=>n1(100*v,d)+' %',sg=(v,d=1)=>(v>=0?'+':'−')+n1(Math.abs(v),d);
+const LN={E0:'Premier League',SP1:'La Liga',I1:'Serie A',D1:'Bundesliga',F1:'Ligue 1',N1:'Eredivisie',P1:'Primeira Liga',B1:'Belgisk Pro League',SC0:'Skotsk Premiership',E1:'Championship',E2:'League One',E3:'League Two'};
+const NM={"Nott'm Forest":'Nottingham Forest','Sheffield Weds':'Sheffield Wed.','Milton Keynes Dons':'MK Dons','Bristol Rvs':'Bristol Rovers',Peterboro:'Peterborough','St. Gilloise':'Union SG','Oud-Heverlee Leuven':'OH Leuven','RAAL La Louviere':'La Louvière',Waregem:'Zulte Waregem','St Truiden':'Sint-Truiden',Standard:'Standard Liège','Man United':'Man. United','Man City':'Man. City','Ath Bilbao':'Athletic Bilbao','Ath Madrid':'Atlético Madrid',Sociedad:'Real Sociedad',Betis:'Real Betis',Vallecano:'Rayo Vallecano',Espanol:'Espanyol',"M'gladbach":'Gladbach','Ein Frankfurt':'Frankfurt','FC Koln':'FC Köln',Leverkusen:'Leverkusen',"Sp Lisbon":'Sporting','Sp Braga':'Braga','PSV Eindhoven':'PSV','Paris SG':'PSG','Sheffield United':'Sheffield Utd'};
+const nm=t=>esc(NM[t]||t),slug=t=>t.normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase().replace(/^-|-$/g,'');
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:0,E=Engine;
+let base,season=[],hist=null,histP=null,BT,days={},results=[],bets=[],facit=[],info={},S,rat={},sel=null,mode='vaerdi',seg='hvorfor',lig='E0',dbState='venter',own={},draft=null;
+const DK=t=>{let[h,m]=t.split(':').map(Number);h=(h+1)%24;return String(h).padStart(2,'0')+'.'+String(m).padStart(2,'0')};
+const kick=f=>{const[h,m]=f.t.split(':').map(Number),[y,mo,d]=f.d.split('-').map(Number);// britisk tid -> UTC
+ const u=Date.UTC(y,mo-1,d,h,m),ls=x=>{const e=new Date(Date.UTC(y,x+1,0));return Date.UTC(y,x,e.getUTCDate()-e.getUTCDay(),1)};return u-(u>=ls(2)&&u<ls(9)?36e5:0)};
+const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dl=(d,o={weekday:'long',day:'numeric',month:'long'})=>new Date(d+'T12:00').toLocaleDateString('da-DK',o);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const row=l=>{const c=l.split(',');return{div:c[0],d:c[1],h:c[2],a:c[3],hg:+c[4],ag:+c[5],hst:c[6]===''||c[6]==null?NaN:+c[6],ast:c[7]===''||c[7]==null?NaN:+c[7]}};
+
+/* ---------- model ---------- */
+function rebuild(){
+ S=E.create(base.p);for(const t in base.T){const[a,d,n,ns,tier,se,div]=base.T[t];S.T[t]={a,d,n,ns,tier,se,div}}
+ for(const k in base.L){const[mu,ha,conv,n]=base.L[k];S.L[k]={mu,ha,conv,n}}
+ rat={};const seen=new Set();MS=[];
+ for(const m of [...season,...results].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)){const k=m.div+m.h+'|'+m.a;if(seen.has(k)||isNaN(m.hg)||isNaN(m.ag))continue;seen.add(k);MS.push(m);
+  const[lh,la]=E.lam(S,m.div,m.h,m.a);m.xh=lh;m.xa=la;E.update(S,m);
+  for(const t of[m.h,m.a])(rat[t]??=[]).push([m.d,S.T[t].a+S.T[t].d])}
+ for(const d in days)for(const f of days[d].fixtures.filter(f=>f.av?.length===3&&f.mx?.length===3))calc(f,d);
+}
+let MS=[];
+const OUT=['H','D','A','O','U'];
+function calc(f,d){f.d=d;f.id=f.div.toLowerCase()+'-'+d.slice(5)+'-'+slug(f.h)+'-'+slug(f.a);f.ko=kick(f);
+ const[lh,la]=E.lam(S,f.div,f.h,f.a);f.lh=lh;f.la=la;f.G=E.grid(lh,la,base.p.rho);const mk=E.markets(f.G);
+ f.c=E.cands(f).map(c=>({...c,f,m:mk[c.k],rate:Math.round(Math.max(1,Math.min(99,50+1250*c.ev)))}));
+ f.res=MS.find(m=>m.div===f.div&&m.h===f.h&&m.a===f.a)}
+const lab=c=>({H:c.f.h,D:'Uafgjort',A:c.f.a,O:'Over 2,5 mål',U:'Under 2,5 mål'}[c.k]);
+const labE=c=>c.k==='H'||c.k==='A'?nm(lab(c)):lab(c);
+const word=e=>e>=.01?'Værdi':e>=0?'Fair pris':e>=-.01?'Næsten fair':e>=-.03?'Lidt dyrt':'Dyrt';
+const bucket=e=>BT.buckets.find(b=>e>b.lo&&e<=b.hi)||BT.buckets[0];
+const all=d=>days[d]?days[d].fixtures.flatMap(f=>f.c).filter(c=>c.o>=1.2&&c.o<=6):[];
+
+/* ---------- statistik ---------- */
+const of=(t,n=99,v)=>{const r=[];for(let i=MS.length-1;i>=0&&r.length<n;i--){const m=MS[i];if(m.h===t&&v!=='a')r.push({m,H:1,g:m.hg,c:m.ag,s:m.hst,sc:m.ast,o:m.a});else if(m.a===t&&v!=='h')r.push({m,H:0,g:m.ag,c:m.hg,s:m.ast,sc:m.hst,o:m.h})}return r};
+const pts=x=>x.g>x.c?3:x.g===x.c?1:0,vt=x=>x.g>x.c?'V':x.g===x.c?'U':'T';
+function st(r){const s=r.filter(x=>x.s>=0&&x.sc>=0),n=r.length||1;return{n:r.length,ppg:avg(r.map(pts)),g:avg(r.map(x=>x.g)),c:avg(r.map(x=>x.c)),s:avg(s.map(x=>x.s)),sc:avg(s.map(x=>x.sc)),conv:sum(s.map(x=>x.g))/(sum(s.map(x=>x.s))||1),cs:r.filter(x=>!x.c).length/n,fts:r.filter(x=>!x.g).length/n,b:r.filter(x=>x.g&&x.c).length/n,o:r.filter(x=>x.g+x.c>2).length/n}}
+function table(div){const t={};for(const m of MS)if(m.div===div)for(const[x,g,c]of[[m.h,m.hg,m.ag],[m.a,m.ag,m.hg]]){const y=t[x]??={t:x,n:0,p:0,gf:0,ga:0};y.n++;y.p+=g>c?3:g===c?1:0;y.gf+=g;y.ga+=c}
+ const l=Object.values(t).sort((a,b)=>b.p-a.p||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);l.forEach((x,i)=>{x.pos=i+1;x.a=S.T[x.t].a;x.d=S.T[x.t].d;x.r=x.a+x.d});
+ for(const k of['a','d','r'])[...l].sort((x,y)=>y[k]-x[k]).forEach((x,i)=>x['r'+k]=i+1);return l}
+const rest=(t,d)=>{const x=of(t,1)[0];return x?Math.round((new Date(d+'T12:00')-new Date(x.m.d+'T12:00'))/864e5):null};
+function h2h(f){return[...(hist||[]),...MS].filter(m=>(m.h===f.h&&m.a===f.a)||(m.h===f.a&&m.a===f.h)).sort((a,b)=>a.d<b.d?1:-1)}
+const form=(t,n=5)=>of(t,n).reverse().map(x=>`<span class="f ${vt(x)}">${vt(x)}</span>`).join('');
+
+function reasons(c){const f=c.f,T=table(f.div),a=T.find(x=>x.t===f.h),b=T.find(x=>x.t===f.a),R=[];if(!a||!b)return R;
+ const h=nm(f.h),w=nm(f.a),add=(s,t)=>R.push([s,t]),A=st(of(f.h)),B=st(of(f.a)),Ah=st(of(f.h,99,'h')),Ba=st(of(f.a,99,'a')),A5=st(of(f.h,5)),B5=st(of(f.a,5));
+ const N=T.length;
+ if(c.k==='O'||c.k==='U'){const dir=c.k==='O'?1:-1,rel=(v,mid,band)=>v>mid+band?dir:v<mid-band?-dir:0,L=MS.filter(m=>m.div===f.div),lg=avg(L.map(m=>m.hg+m.ag)),lo=avg(L.map(m=>+(m.hg+m.ag>2)));
+  const x=(A.g+A.c+B.g+B.c)/2;add(rel(x,lg,.15),`Kampe med de to hold har i snit budt på <b>${n1(x,2)} mål</b>. Ligaens snit er ${n1(lg,2)}.`);
+  const o=(A.o+B.o)/2;add(rel(o,lo,.05),`${pc(A.o)} af ${h}s og ${pc(B.o)} af ${w}s kampe er endt med over 2,5 mål (ligaen: ${pc(lo)}).`);
+  if(A.s&&B.s){const sh=(A.s+A.sc+B.s+B.sc)/2,ls=avg(L.filter(m=>m.hst>=0).map(m=>m.hst+m.ast));add(rel(sh,ls,.5),`Holdenes kampe har ${n1(sh)} skud på mål i snit mod ligaens ${n1(ls)}.`)}
+  const r=(A5.g+A5.c+B5.g+B5.c)/2;add(rel(r,lg,.35),`I de seneste fem kampe er målsnittet ${n1(r,1)}.`);
+  add(rel(f.lh+f.la,lg,.12),`Appens egen model venter ${n1(f.lh+f.la,2)} mål (${n1(f.lh,2)} mod ${n1(f.la,2)}).`)}
+ else{const dir=c.k==='H'?1:c.k==='A'?-1:0,rel=(v,band)=>dir?(v>band?dir:v<-band?-dir:0):(Math.abs(v)<band?1:-1);
+  add(rel(b.pos-a.pos,N*.15),`${h} er nr. ${a.pos} med ${a.p} point, ${w} er nr. ${b.pos} med ${b.p} (${a.n} og ${b.n} kampe).`);
+  if(Ah.n>2&&Ba.n>2)add(rel(Ah.ppg-Ba.ppg-.35,.35),`${h} henter <b>${n1(Ah.ppg,2)} point pr. hjemmekamp</b>, ${w} ${n1(Ba.ppg,2)} pr. udekamp.`);
+  if(A.s&&B.s)add(rel((A.s-A.sc)-(B.s-B.sc),.8),`Skud på mål for og imod pr. kamp: ${h} ${n1(A.s)}–${n1(A.sc)}, ${w} ${n1(B.s)}–${n1(B.sc)}. Det siger mere om fremtiden end resultaterne alene.`);
+  add(rel(A5.ppg-B5.ppg,.5),`Seneste fem kampe: ${h} ${sum(of(f.h,5).map(pts))} point, ${w} ${sum(of(f.a,5).map(pts))}.`);
+  add(rel((a.a-b.d)-(b.a-a.d),.1),`Angreb/forsvar på styrkelisten: ${h} nr. ${a.ra}/${a.rd}, ${w} nr. ${b.ra}/${b.rd} af ${N}.`);
+  const r1=rest(f.h,f.d),r2=rest(f.a,f.d);if(r1&&r2&&Math.abs(r1-r2)>1)add(rel(r1-r2,1),`Hviledage i ligaen: ${h} ${r1}, ${w} ${r2}. Pokalkampe er ikke talt med.`)}
+ return R}
+const li=([s,t])=>`<li class="${s>0?'p':s<0?'n':''}"><span class="k" aria-label="${s>0?'Taler for':s<0?'Taler imod':'Neutralt'}">${s>0?'+':s<0?'−':'='}</span><span>${t}</span></li>`;
+const short=c=>{const r=reasons(c).filter(x=>x[0]>0).slice(0,1)[0];return r?r[1]:'Statistikken taler ikke klart for. Prisen er det eneste argument.'};
+
+/* ---------- fælles visning ---------- */
+const boxes=c=>'<span class="bx" aria-hidden="true">'+(OUT.indexOf(c.k)<3?[['H','1'],['D','X'],['A','2']]:[['O','O'],['U','U']]).map(([k,t])=>`<i class="${k===c.k?'x':''}">${t}</i>`).join('')+'</span>';
+function cRow(c){const f=c.f,m=f.res,live=!m&&f.ko<Date.now();return `<button class="row" data-go="k-${f.id}" data-k="${c.k}"><span><b>${nm(f.h)} – ${nm(f.a)}</b><br><span class="s m">${esc(LN[f.div]||f.div)} · ${m?`slut ${m.hg}–${m.ag}`:live?'i gang/afsluttet':'kl. '+DK(f.t)}</span></span>${boxes(c)}
+<span class="pl num"><strong>${labE(c)}</strong><span>odds <b>${n1(c.o,2)}</b></span><span>chance ${pc(c.p)}</span><span class="tag ${c.ev>=0?'g':''}">${word(c.ev)} ${sg(100*c.ev)} %</span></span><span class="why">${short(c)}</span></button>`}
+const top=(h,p,x='',back)=>`<header class="top"><div class="w">${back?`<button class="back" data-back><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 2 2 9l7 7"/></svg>Tilbage</button>`:''}<h1>${h}</h1>${p?`<p>${p}</p>`:''}${x}</div></header>`;
+const segs=(o,v,a)=>`<div class="stick"><div class="w"><div class="seg scroll">${o.map(([k,t])=>`<button data-${a}="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}</div></div></div>`;
+const chips=()=>`<div class="chips scroll">${Object.keys(days).sort().slice(-7).map(d=>`<button data-day="${d}" aria-pressed="${d===sel}">${d===iso()?'I dag':dl(d,{weekday:'short',day:'numeric',month:'short'})}</button>`).join('')}</div>`;
+const wait=()=>top('Dagens kupon',dbState==='fejl'?'Kunne ikke hente dagens kampe. Tjek din forbindelse, og åbn appen igen.':dbState==='klar'?'Der ligger ingen kampe endnu. De kommer ved næste opdatering.':'Henter dagens kampe …');
+
+/* ---------- sider ---------- */
+function vIdag(){if(!sel)return wait();const d=days[sel],now=Date.now(),L=all(sel),open=L.filter(c=>c.f.ko>now&&!c.f.res),use=open.length?open:L,plus=use.filter(c=>c.ev>=0).length;
+ const by=mode==='sikre'?(a,b)=>b.p-a.p:(a,b)=>b.ev-a.ev;const uniq=A=>{const seen=new Set();return A.filter(c=>mode!=='hoeje'||c.o>=2).sort(by).filter(c=>!seen.has(c.f.id)&&seen.add(c.f.id))},list=uniq([...use]),old=open.length?uniq(L.filter(c=>!open.includes(c))):[],
+  nd=Object.keys(days).sort().find(x=>x>sel),nxt=nd?uniq(all(nd).filter(c=>c.f.ko>now)):[],cut=(A,k,n)=>(more[k+sel+mode]?A:A.slice(0,n)).map(cRow).join('')+(A.length>n&&!more[k+sel+mode]?`<button class="btn l" style="margin-top:16px;width:100%;text-align:center" data-more="${k+sel+mode}">Vis alle ${A.length} kampe</button>`:'');
+ const best=[...use].sort((a,b)=>b.ev-a.ev)[0];
+ const val=use.filter(c=>c.ev>=.01).length,H=!best?'Ingen kampe':val?`${val===1?'Ét':val} odds har værdi`:plus?`${plus===1?'Ét':plus} odds rammer en fair pris`:'Alle odds er for dyre';
+ return top(H,`${cap(dl(sel))}. ${use.length} priser i ${new Set(use.map(c=>c.f.id)).size} kampe er regnet igennem${open.length?', kun dem der ikke er gået i gang':''}. Odds hentet ${esc(d.odds||'')}.`,chips())+
+ segs([['vaerdi','Bedste værdi'],['sikre','Mest sandsynlige'],['hoeje','Odds over 2,00']],mode,'mode')+
+ `<main class="w"><p class="s m" style="padding-top:8px">${mode==='sikre'?'Sorteret efter størst chance for at vinde. Det er ikke det samme som et godt spil: se om prisen er fair.':mode==='hoeje'?'Bedste pris blandt odds på mindst 2,00. Her taber du oftere, end du vinder.':'Sorteret efter pris i forhold til den reelle chance. Højst ét spil pr. kamp.'}</p>${cut(list,'a',25)||'<p class="sec">Ingen spil i denne liste.</p>'}
+ ${nxt.length?`<section class="sec"><h2>${nd===iso(new Date(Date.now()+864e5))?'I morgen':cap(dl(nd))}</h2>${cut(nxt,'n',10)}</section>`:''}
+ ${old.length?`<section class="sec"><h2>I gang eller spillet</h2><p class="s m" style="margin-top:8px">Oddsene er fra før kampstart og kan ikke spilles længere.</p>${cut(old,'o',10)}</section>`:''}
+ <section class="sec"><h2>Sådan læser du ratingen</h2><p style="margin:10px 0">Værdi er, hvad du i snit vinder eller taber pr. 100 kr. ved det bedste odds på markedet. <b>+1 %</b> betyder 1 kr. i plus pr. 100 kr. i det lange løb, ikke at spillet går ind.</p><div class="note">Tjek altid dit eget odds. Er det lavere end grænsen inde på kampen, er værdien væk. Hos én fast bookmaker har samme metode historisk givet ${sg(BT.plusB[1])} %. Det bedste odds kan også ligge hos en bookmaker uden dansk licens.</div></section></main>`}
+function vKampe(){if(!sel)return wait();const g={};for(const f of[...days[sel].fixtures].sort((a,b)=>a.ko-b.ko))(g[f.div]??=[]).push(f);
+ return top('Alle kampe',cap(dl(sel))+'. Tallene er chancen for 1, X og 2.',chips())+'<main class="w">'+Object.keys(LN).filter(k=>g[k]).map(k=>`<section class="sec"><h2>${LN[k]}</h2>${g[k].map(f=>{const p=E.devig(f.av),m=f.res;return `<button class="row" data-go="k-${f.id}"><span><b>${nm(f.h)} – ${nm(f.a)}</b><br><span class="s m">${m?`slut ${m.hg}–${m.ag}`:'kl. '+DK(f.t)}</span></span><span class="num s" style="text-align:right">${p.map(x=>Math.round(100*x)).join(' · ')}</span></button>`}).join('')}</section>`).join('')+'</main>'}
+const find=id=>{for(const d in days)for(const f of days[d].fixtures)if(f.id===id)return f};
+let pick={},more={};
+function vKamp(id){const f=find(id);if(!f)return wait();const c=f.c.find(x=>x.k===pick[id])||[...f.c].filter(c=>c.o>=1.2&&c.o<=6).sort((a,b)=>b.ev-a.ev)[0]||f.c[0],m=f.res;
+ const body={hvorfor:()=>kHvorfor(f,c),priser:()=>kPriser(f),stats:()=>kStats(f),model:()=>kModel(f),opgoer:()=>kH2H(f)}[seg]();
+ return top(`${nm(f.h)} – ${nm(f.a)}`,`${LN[f.div]||esc(f.div)}, ${dl(f.d,{day:'numeric',month:'long'})} kl. ${DK(f.t)}${m?`. Slut ${m.hg}–${m.ag}`:''}`,'',1)+segs([['hvorfor','Hvorfor'],['priser','Priser'],['stats','Statistik'],['model','Model'],['opgoer','Indbyrdes']],seg,'seg')+`<main class="w">${body}</main>`}
+function kHvorfor(f,c){const b=bucket(c.ev),R=reasons(c),nw=days[f.d].news?.[f.h+'|'+f.a],pa=sum(f.av.map(x=>1/x))-1,diff=c.m-c.p,lim=1/c.p;
+ return `<section class="sec"><label class="s m" for="pk">Vis begrundelse for</label><select id="pk" class="in" style="width:100%;text-align:left;padding:0 10px;font-weight:650;margin-top:4px">${f.c.map(x=>`<option value="${x.k}"${x===c?' selected':''}>${lab(x)} (odds ${n1(x.o,2)}, ${sg(100*x.ev)} %)</option>`).join('')}</select>
+ <div class="big num"><div><strong>${c.rate}</strong><span>rating af 99. 50 er en fair pris</span></div><div><strong>${pc(c.p)}</strong><span>chance for at det går ind</span></div><div><strong>${n1(lim,2)}</strong><span>mindste odds, du bør tage</span></div></div></section>
+ <section class="sec"><h2>${word(c.ev)}: derfor får det ${c.rate}</h2><p style="margin-top:10px">En chance på ${pc(c.p,1)} svarer til et fair odds på <b>${n1(lim,2)}</b>. Markedets bedste odds er <b>${n1(c.o,2)}</b>, og gennemsnittet er ${n1(c.av,2)}. ${c.p2?`Ud fra bet365 alene er chancen ${pc(c.p2,1)}. Ratingen bruger det mest forsigtige af de to tal.`:'For målspil er kun gennemsnittet tilgængeligt.'} Det giver <b>${sg(100*c.ev)} %</b>.</p><p style="margin-top:10px">I ${b.r[0].toLocaleString('da-DK')} tidligere spil med samme værdi var afkastet <b>${sg(b.r[1])} %</b> (usikkerhed ±${n1(b.r[2])}).</p></section>
+ <section class="sec"><h2>Hvorfor oddset er, som det er</h2><ul class="r">${R.map(li).join('')||'<li><span class="k">=</span><span>Der er endnu ikke nok kampe til statistik for denne liga.</span></li>'}${li([0,`Bookmakerne lægger i snit <b>${pc(pa,1)}</b> oven i 1X2-priserne. Det er deres fortjeneste, og den er regnet ud af chancen her.`])}${li([diff>.03?1:diff<-.03?-1:0,`Appens statistikmodel siger ${pc(c.m)}, markedet ${pc(c.p)}. ${Math.abs(diff)<=.03?'De er enige.':'Ved uenighed har markedet historisk ramt bedst, så modellen ændrer ikke ratingen.'}`])}</ul></section>
+ <section class="sec"><h2>Skader og karantæner</h2>${nw?`<p style="margin-top:10px"><b>${nm(f.h)}:</b> ${esc(nw.h)}</p><p style="margin-top:8px"><b>${nm(f.a)}:</b> ${esc(nw.a)}</p><p class="s m" style="margin-top:8px">Kilde: ${esc(nw.src)}. Kendte fravær er som regel allerede regnet ind i oddset.</p>`:'<p style="margin-top:10px">Appen henter ikke skader. Kendte fravær er som regel allerede regnet ind i oddset, men tjek sene afbud.</p>'}
+ <p style="margin:14px 0 4px"><a href="https://news.google.com/search?q=${encodeURIComponent((NM[f.h]||f.h)+' '+(NM[f.a]||f.a)+' team news injuries')}&hl=en-GB&gl=GB&ceid=GB:en" target="_blank" rel="noopener">Søg efter skader og holdnyt</a></p>
+ <button class="btn" style="margin-top:14px" data-log="${c.k}">Notér spil</button></section>`}
+function implied(f){if(f.im)return f.im;const p=E.devig(f.av),q=f.aou?.length?E.devig(f.aou)[0]:null;let x=[Math.log(f.lh),Math.log(f.la)],s=.3;const er=y=>{const m=E.markets(E.grid(Math.exp(y[0]),Math.exp(y[1]),base.p.rho));return(m.H-p[0])**2+(m.A-p[2])**2+(q!=null?(m.O-q)**2:0)};let e=er(x);
+ while(s>.0008){let hit=0;for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const y=[x[0]+i*s,x[1]+j*s],v=er(y);if(v<e){e=v;x=y;hit=1}}if(!hit)s/=2}return f.im=x.map(Math.exp)}
+function kPriser(f){const[lh,la]=implied(f),G=E.grid(lh,la,base.p.rho),M=E.markets(G),ov=k=>{let s=0;G.forEach((r,i)=>r.forEach((v,j)=>{if(i+j>k)s+=v}));return s};
+ const main=f.c.map(c=>[c.k,labE(c),c.p,c.o]),ex=[['1X',`${nm(f.h)} eller X`,M.H+M.D],['X2',`${nm(f.a)} eller X`,M.A+M.D],['12','Ikke uafgjort',M.H+M.A],['DH',`${nm(f.h)}, X refunderes`,M.H/(M.H+M.A)],['DA',`${nm(f.a)}, X refunderes`,M.A/(M.H+M.A)],['BJ','Begge hold scorer',M.B],['BN','Ikke begge scorer',1-M.B],['O1','Over 1,5 mål',ov(1)],['O3','Over 3,5 mål',ov(3)],['U3','Under 3,5 mål',1-ov(3)]];
+ const tr=([k,t,p,o])=>{const id=f.id+k,v=parseFloat(String(own[id]||'').replace(',','.')),e=v>1?p*v-1:null;return `<tr><td>${t}</td><td>${pc(p)}</td><td><b>${n1(1/p,2)}</b></td>${o!==undefined?`<td>${n1(o,2)}</td>`:''}<td><input class="in" inputmode="decimal" id="o-${id}" data-own="${id}" data-p="${p}" value="${esc(own[id]||'')}" aria-label="Dit odds på ${t}" placeholder="0,00"><div class="s" data-e="${id}">${e!=null?`<b>${sg(100*e)} %</b>`:''}</div></td></tr>`};
+ return `<section class="sec"><h2>Tjek dit eget odds</h2><p style="margin:8px 0 12px">Skriv oddset fra din bookmaker. Er tallet under feltet i plus, er prisen bedre end fair.</p><table class="num"><thead><tr><th>Spil</th><th>Chance</th><th>Fair</th><th>Bedste</th><th>Dit odds</th></tr></thead><tbody>${main.map(tr).join('')}</tbody></table></section>
+ <section class="sec"><h2>Andre spil på kampen</h2><p style="margin:8px 0 12px">Regnet ud fra markedets egne tal: ${n1(lh,2)} mål til ${nm(f.h)} og ${n1(la,2)} til ${nm(f.a)}. Disse spiltyper er ikke testet mod historiske odds.</p><table class="num"><thead><tr><th>Spil</th><th>Chance</th><th>Fair</th><th>Dit odds</th></tr></thead><tbody>${ex.map(tr).join('')}</tbody></table></section>`}
+function cmp(t,a,b,fm=x=>n1(x,2),inv){const s=a+b||1;return `<div class="cmp num"><span>${t}</span><b>${fm(a)}</b><div class="bar"><i style="width:${100*a/s}%"></i><i style="width:${100*b/s}%"></i></div><b>${fm(b)}</b></div>`}
+function kStats(f){const A=st(of(f.h)),B=st(of(f.a)),h=st(of(f.h,99,'h')),w=st(of(f.a,99,'a')),T=table(f.div),a=T.find(x=>x.t===f.h),b=T.find(x=>x.t===f.a),P=x=>pc(x);if(!a||!b)return '<p class="sec">Ingen statistik endnu.</p>';
+ const last=t=>of(t,6).map(x=>`<tr><td>${dl(x.m.d,{day:'numeric',month:'short'})}</td><td style="text-align:left">${x.H?'':'ude mod '}${nm(x.o)}</td><td><b>${x.g}–${x.c}</b></td><td>${x.s>=0?x.s+'–'+x.sc:''}</td></tr>`).join('');
+ return `<section class="sec"><div style="display:flex;justify-content:space-between;gap:12px"><h3>${nm(f.h)}</h3><h3 style="text-align:right">${nm(f.a)}</h3></div><div style="display:flex;justify-content:space-between;margin:10px 0"><span>${form(f.h)}</span><span>${form(f.a)}</span></div>
+ ${cmp('Point pr. kamp',A.ppg,B.ppg)}${cmp('Point pr. kamp, hjemme mod ude',h.ppg,w.ppg)}${cmp('Mål scoret pr. kamp',A.g,B.g)}${cmp('Mål lukket ind pr. kamp',A.c,B.c)}${cmp('Skud på mål pr. kamp',A.s,B.s,x=>n1(x))}${cmp('Skud på mål imod pr. kamp',A.sc,B.sc,x=>n1(x))}${cmp('Mål pr. skud på mål',A.conv,B.conv)}${cmp('Kampe uden mål imod',A.cs,B.cs,P)}${cmp('Kampe uden egen scoring',A.fts,B.fts,P)}${cmp('Begge hold scorede',A.b,B.b,P)}${cmp('Over 2,5 mål',A.o,B.o,P)}</section>
+ <section class="sec"><h2>Seneste seks ligakampe</h2>${[f.h,f.a].map(t=>`<h3 style="margin:16px 0 4px"><button data-go="h-${slug(t)}" style="color:var(--pen);min-height:44px;font-weight:750">${nm(t)}: se holdet</button></h3><table class="num"><thead><tr><th>Dato</th><th style="text-align:left">Modstander</th><th>Mål</th><th>Skud på mål</th></tr></thead><tbody>${last(t)}</tbody></table>`).join('')}</section>`}
+function kModel(f){const M=E.markets(f.G),p=E.devig(f.av),mx=Math.max(...f.G.slice(0,6).flatMap(r=>r.slice(0,6))),top=[];f.G.forEach((r,i)=>r.forEach((v,j)=>top.push([v,i+'–'+j])));top.sort((a,b)=>b[0]-a[0]);const l=S.L[f.div],H=S.T[f.h],W=S.T[f.a],x=v=>sg(100*(Math.exp(v)-1),0)+' %';
+ return `<section class="sec"><h2>Mest sandsynligt: ${top[0][1]}</h2><p style="margin-top:8px">Hvert felt er chancen for et resultat. ${nm(f.h)} står lodret, ${nm(f.a)} vandret. Derefter kommer ${top[1][1]} (${pc(top[1][0])}) og ${top[2][1]} (${pc(top[2][0])}).</p><div class="hm num"><b></b>${[0,1,2,3,4,5].map(i=>`<b>${i}</b>`).join('')}${f.G.slice(0,6).map((r,i)=>`<b>${i}</b>`+r.slice(0,6).map(v=>{const t=v/mx;return `<span style="background:color-mix(in oklab,var(--pen) ${Math.round(88*t)}%,var(--tint));color:${t>.62?'var(--pent)':'var(--ink)'}">${v<.005?'':n1(100*v,0)}</span>`}).join('')).join('')}</div></section>
+ <section class="sec"><h2>Sådan når modellen frem til målene</h2><table class="num" style="margin-top:10px"><thead><tr><th></th><th>${nm(f.h)}</th><th>${nm(f.a)}</th></tr></thead><tbody><tr><td>Ligaens snit på ${'udebane'}</td><td>${n1(Math.exp(l.mu),2)}</td><td>${n1(Math.exp(l.mu),2)}</td></tr><tr><td>Hjemmebane</td><td>${x(l.ha)}</td><td></td></tr><tr><td>Eget angreb</td><td>${x(H.a)}</td><td>${x(W.a)}</td></tr><tr><td>Modstanderens forsvar</td><td>${x(-W.d)}</td><td>${x(-H.d)}</td></tr><tr><td><b>Ventede mål</b></td><td><b>${n1(f.lh,2)}</b></td><td><b>${n1(f.la,2)}</b></td></tr></tbody></table></section>
+ <section class="sec"><h2>Model mod marked</h2>${[['1',M.H,p[0]],['X',M.D,p[1]],['2',M.A,p[2]]].map(([t,a,b])=>cmp(`${t}: model til venstre, marked til højre`,a,b,x=>pc(x))).join('')}<p class="note" style="margin-top:14px">Modellen lærer af mål og skud på mål kamp for kamp siden 2010. Den kender ikke skader, rotation eller trænerskift. Derfor er den en ekstra mening og flytter ikke ratingen.</p></section>`}
+function kH2H(f){if(!hist){loadHist();return '<p class="sec">Henter tidligere kampe …</p>'}const L=h2h(f),w=t=>L.filter(m=>(m.h===t&&m.hg>m.ag)||(m.a===t&&m.ag>m.hg)).length;if(!L.length)return '<p class="sec">Holdene har ikke mødt hinanden i de dækkede ligaer siden 2021.</p>';
+ return `<section class="sec"><div class="big num" style="margin-top:0"><div><strong>${w(f.h)}</strong><span>sejre til ${nm(f.h)}</span></div><div><strong>${L.length-w(f.h)-w(f.a)}</strong><span>uafgjorte</span></div><div><strong>${w(f.a)}</strong><span>sejre til ${nm(f.a)}</span></div></div><table class="num" style="margin-top:16px"><thead><tr><th>Dato</th><th style="text-align:left">Kamp</th><th>Mål</th><th>Skud på mål</th></tr></thead><tbody>${L.slice(0,12).map(m=>`<tr><td>${dl(m.d,{month:'short',year:'numeric'})}</td><td style="text-align:left">${nm(m.h)} – ${nm(m.a)}</td><td><b>${m.hg}–${m.ag}</b></td><td>${m.hst>=0?m.hst+'–'+m.ast:''}</td></tr>`).join('')}</tbody></table><p class="s m" style="margin-top:12px">Ligakampe siden 2021, snit ${n1(avg(L.map(m=>m.hg+m.ag)),1)} mål. Få kampe med andre trupper siger lidt om i dag, så de tæller ikke i ratingen.</p></section>`}
+function vHold(){const T=table(lig),by=[...T].sort((a,b)=>b.r-a.r);const mx=Math.max(...by.map(x=>Math.abs(x.r)));
+ return top('Styrkeliste','Holdene rangeret efter modellens styrke, ikke efter point. Tryk på et hold for udviklingen.')+segs(Object.keys(LN).filter(k=>MS.some(m=>m.div===k)).map(k=>[k,LN[k]]),lig,'lig')+`<main class="w sec"><table class="num"><thead><tr><th>Hold</th><th>Tabel</th><th>Point</th><th>Angreb</th><th>Forsvar</th></tr></thead><tbody>${by.map((x,i)=>`<tr><td><button data-go="h-${slug(x.t)}">${i+1}. ${nm(x.t)}</button></td><td>${x.pos}</td><td>${x.p}</td><td>${sg(100*(Math.exp(x.a)-1),0)} %</td><td>${sg(100*(1-Math.exp(-x.d)),0)} %</td></tr>`).join('')}</tbody></table><p class="s m" style="margin-top:12px">Angreb: flere mål end et gennemsnitshold. Forsvar: færre mål lukket ind. Plus er godt begge steder.</p></main>`}
+function vEt(s){const t=Object.keys(S.T).find(x=>slug(x)===s);if(!t)return wait();const div=S.T[t].div,T=table(div),x=T.find(y=>y.t===t),A=st(of(t)),h=st(of(t,99,'h')),w=st(of(t,99,'a'));if(!x)return wait();
+ const L=(n,f)=>`<tr><td>${n}</td><td>${f(A)}</td><td>${f(h)}</td><td>${f(w)}</td></tr>`;
+ return top(nm(t),`Nr. ${x.pos} i ${LN[div]} med ${x.p} point i ${x.n} kampe. Nr. ${x.rr} på styrkelisten.`,'',1)+`<main class="w"><section class="sec"><h2>Styrke gennem sæsonen</h2><svg class="ch" id="rc" data-t="${esc(t)}" role="img" aria-label="Holdets styrke efter hver kamp"></svg><p class="s m">Målforskel pr. kamp mod et gennemsnitshold på neutral bane, efter hver ligakamp.</p></section>
+ <section class="sec"><h2>Nøgletal</h2><table class="num" style="margin-top:8px"><thead><tr><th></th><th>Alle</th><th>Hjemme</th><th>Ude</th></tr></thead><tbody>${L('Kampe',a=>a.n)}${L('Point pr. kamp',a=>n1(a.ppg,2))}${L('Mål scoret',a=>n1(a.g,2))}${L('Mål imod',a=>n1(a.c,2))}${L('Skud på mål',a=>n1(a.s))}${L('Skud på mål imod',a=>n1(a.sc))}${L('Mål pr. skud på mål',a=>n1(a.conv,2))}${L('Uden mål imod',a=>pc(a.cs))}${L('Begge scorede',a=>pc(a.b))}${L('Over 2,5 mål',a=>pc(a.o))}</tbody></table></section>
+ <section class="sec"><h2>Alle ligakampe</h2><table class="num" style="margin-top:8px"><thead><tr><th>Dato</th><th style="text-align:left">Modstander</th><th>Mål</th><th>Skud på mål</th></tr></thead><tbody>${of(t).map(m=>`<tr><td>${dl(m.m.d,{day:'numeric',month:'short'})}</td><td style="text-align:left">${m.H?'':'ude mod '}${nm(m.o)}</td><td><b>${m.g}–${m.c}</b></td><td>${m.s>=0?m.s+'–'+m.sc:''}</td></tr>`).join('')}</tbody></table></section></main>`}
+function drawR(){const s=$('#rc');if(!s)return;const t=s.dataset.t,l=S.L[S.T[t].div],k=2*Math.exp(l.mu+l.ha/2)/2,D=(rat[t]||[]).map(([d,r])=>[d,k*r]),W=s.clientWidth,H=230;if(D.length<2)return;const v=D.map(d=>d[1]),lo=Math.min(0,...v)-.15,hi=Math.max(0,...v)+.15,X=i=>38+(W-52)*i/(D.length-1),Y=y=>12+(H-42)*(hi-y)/(hi-lo),e=D.at(-1);
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<line x1="38" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/><text x="0" y="${Y(0)+4}">0</text>${[lo+.15,hi-.15].filter(y=>Math.abs(Y(y)-Y(0))>18).map(y=>`<text x="0" y="${Y(y)+4}">${sg(y)}</text>`).join('')}<path d="M${D.map((d,i)=>X(i)+' '+Y(d[1])).join('L')}" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(D.length-1)}" cy="${Y(e[1])}" r="6" fill="var(--redt)"/><text x="38" y="${H-6}">${dl(D[0][0],{day:'numeric',month:'short'})}</text><text x="${W-4}" y="${H-6}" text-anchor="end">${dl(e[0],{day:'numeric',month:'short'})}</text>`}
+function drawC(){const s=$('#cal');if(!s)return;const W=s.clientWidth,H=230,X=p=>40+(W-52)*p,Y=p=>10+(H-44)*(1-p);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=[0,.25,.5,.75,1].map(p=>`<line x1="40" x2="${W-12}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="0" y="${Y(p)+4}">${100*p}%</text><text x="${X(p)}" y="${H-14}" text-anchor="${p===1?'end':'middle'}">${100*p}%</text>`).join('')+`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mut)" stroke-dasharray="4 4"/>`+BT.cal.map(([a,b])=>`<circle cx="${X(a)}" cy="${Y(b)}" r="5.5" fill="var(--pen)"/>`).join('')}
+function vFacit(){const L=facit,pl=sum(L.map(x=>x.w?x.o-1:-1)),mx=6,b=(lo,hi)=>lo<-1?'under −6 %':hi>1?'over +4 %':`${sg(100*lo,0)} til ${sg(100*hi,0)} %`;
+ const bar=(t,r)=>{const x=Math.max(-mx,Math.min(mx+1,r[1]));return `<div class="hb num"><span>${t}</span><span class="t"><i style="background:var(--${r[1]>=0?'pen':'red'});${r[1]>=0?`left:45%;width:${x*7.5}%`:`right:55%;width:${-x*7.5}%`}"></i></span><span style="text-align:right"><b>${sg(r[1])} %</b> <span class="m">±${n1(r[2])}</span></span></div>`};
+ return top('Virker det?',`Metoden er kørt på ${BT.matches.toLocaleString('da-DK')} kampe i 12 ligaer fra 2014 til 2026. Den går omtrent i nul ved de allerbedste odds og taber hos én fast bookmaker.`)+`<main class="w">
+ <section class="sec"><h2>Afkast ved forskellige måder at spille på</h2><div style="margin-top:12px">${bar('Alt, bet365',BT.blind)}${bar('Alt, bedste odds',BT.blindMax)}${bar('I plus, bet365',BT.plusB)}${bar('I plus, bedste odds',BT.plus)}${bar('Kun modellen',BT.modelOnly)}</div><p style="margin-top:12px">”I plus” er spil, som appen giver en rating på mindst 50. ”Kun modellen” er at følge statistikmodellen, når den er uenig med markedet. Det kostede ${n1(-BT.modelOnly[1])} %, og derfor bruger appen den kun som ekstra mening.</p></section>
+ <section class="sec"><h2>Højere værdi har givet bedre afkast</h2><p style="margin:8px 0 12px">Afkast ved bedste odds, delt op efter den værdi appen ville have vist.</p>${BT.buckets.map(x=>bar(b(x.lo,x.hi),x.r)).join('')}<p class="s m" style="margin-top:10px">± er én standardafvigelse. De små grupper er meget usikre, og de bedste odds er ofte væk, før man når dem.</p></section>
+ <section class="sec"><h2>Chancerne passer</h2><p style="margin-top:8px">Når appen siger 60 %, sker det cirka 60 % af gangene. Vandret: den viste chance. Lodret: hvor tit det skete, 2022 til 2026.</p><svg class="ch" id="cal" role="img" aria-label="Forudsagt chance mod faktisk hyppighed. Punkterne ligger tæt på diagonalen."></svg></section>
+ <section class="sec"><h2>Appens egne spil</h2>${L.length?`<p style="margin:8px 0">${L.length} spil i plus er afgjort, ${L.filter(x=>x.w).length} gik ind. Resultat med 1 enhed på hver: <b>${sg(pl,2)}</b>. Først efter flere hundrede spil siger tallet noget.</p>${L.slice(-20).reverse().map(({w,...c})=>`<div class="row"><span><b>${nm(c.h)} – ${nm(c.a)}</b><br><span class="s m">${dl(c.d,{day:'numeric',month:'short'})}: ${labE({k:c.k,f:c})}, odds ${n1(c.o,2)}, slut ${c.hg}–${c.ag}</span></span><span class="tag ${w?'g':''}">${w?'Vundet':'Tabt'}</span></div>`).join('')}`:'<p style="margin-top:8px">Tæller fra 26. december 2026. Her kommer alle spil med rating på mindst 50, både dem der går ind og dem der taber.</p>'}</section></main>`}
+function vSpil(){const done=bets.filter(b=>b.res!=='åben'),pl=sum(done.map(b=>b.res==='vundet'?b.stake*(b.odds-1):b.res==='tabt'?-b.stake:0)),st=sum(done.filter(b=>b.res!=='retur').map(b=>b.stake));const d=draft||{};
+ return top('Mine spil',done.length?`${sg(pl,0)} kr. på ${done.length} afgjorte spil. Afkast ${st?sg(100*pl/st):'0'} %.`:'Skriv dine spil ned, så du kan se, om du faktisk tjener på det.')+`<main class="w"><section class="sec"><h2>Notér et spil</h2><form class="g" id="bf"><label class="a">Kamp og spil<input id="b-t" required maxlength="120" value="${esc(d.t||'')}"></label><label>Odds<input id="b-o" inputmode="decimal" required value="${esc(d.o||'')}"></label><label>Indsats i kr.<input id="b-s" inputmode="decimal" required value="${esc(d.s||'')}"></label><button class="btn a" type="submit">Gem spil</button><p id="b-e" class="a s" role="status"></p></form></section>
+ ${bets.length?`<section class="sec"><h2>Liste</h2>${bets.map(b=>`<div class="row"><span><b>${esc(b.t)}</b><br><span class="s m num">${esc(b.d)} · odds ${n1(b.odds,2)} · ${n1(b.stake,0)} kr.</span></span><span class="tag ${b.res==='vundet'?'g':''}">${esc(b.res)}</span><span class="pl">${b.res==='åben'?['vundet','tabt','retur'].map(r=>`<button class="btn l" style="min-height:44px;padding:0 12px" data-set="${esc(b.id)}|${r}">${r}</button>`).join(''):`<button class="btn l" style="min-height:44px;padding:0 12px" data-set="${esc(b.id)}|åben">Fortryd</button>`}<button style="min-height:44px;color:var(--redt);font-weight:650" data-del="${esc(b.id)}">Slet</button></span></div>`).join('')}</section>`:''}
+ <section class="sec"><h2>Sikkerhedskopi</h2><p style="margin-top:8px">Dine spil ligger kun på denne telefon. Kopiér dem til en note, hvis du vil kunne hente dem igen.</p><textarea id="bk" aria-label="Sikkerhedskopi" placeholder="Indsæt en kopi her for at hente dine spil" style="display:block;width:100%;min-height:80px;margin:12px 0;border:1.5px solid var(--mut);border-radius:4px;background:var(--bg);color:var(--ink);padding:10px;font:inherit"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn l" data-bk="ud">Kopiér mine spil</button><button class="btn l" data-bk="ind">Hent fra feltet</button></div><p id="bk-m" class="s" role="status" style="margin-top:8px"></p></section>
+ <section class="sec"><h2>Hold det sjovt</h2><p style="margin-top:8px">Sæt kun penge på, du har råd til at tabe. Fylder spillet for meget, kan du ringe gratis og anonymt til StopSpillet på 70 22 28 25 eller udelukke dig selv via <a href="https://www.spillemyndigheden.dk/rofus">ROFUS</a>. 18+.</p></section></main>`}
+
+/* ---------- styring ---------- */
+const NAV=[['idag','I dag','M4 4h16v16H4zM8 8l8 8M16 8l-8 8'],['kampe','Kampe','M4 6h16M4 12h16M4 18h16'],['hold','Hold','M4 20v-6h4v6M10 20V9h4v11M16 20V4h4v16'],['facit','Facit','M4 13l5 5L20 6'],['spil','Mine spil','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6']];
+let last='',busy=0;
+function render(keep){if(!S)return;const h=location.hash.slice(1)||'idag',v=h.startsWith('k-')?()=>vKamp(h.slice(2)):h.startsWith('h-')?()=>vEt(h.slice(2)):({idag:vIdag,kampe:vKampe,hold:vHold,facit:vFacit,spil:vSpil}[h]||vIdag);
+ const y=scrollY,foc=document.activeElement?.id;const vals=[...document.querySelectorAll('#bf input')].map(e=>[e.id,e.value]);
+ $('#app').innerHTML=v().replace(/(\d) %/g,'$1\u00a0%');if(keep){vals.forEach(([i,x])=>{const e=document.getElementById(i);if(e&&x)e.value=x});if(foc)document.getElementById(foc)?.focus({preventScroll:true})}
+ $('nav.tab').innerHTML=NAV.map(([k,t,d])=>`<a href="#${k}" ${k===h||(h.startsWith('k-')&&k==='kampe')||(h.startsWith('h-')&&k==='hold')?'aria-current="page"':''}><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</a>`).join('');
+ scrollTo(0,keep||h===last?y:0);last=h;document.querySelectorAll('.seg').forEach(s=>{const b=$('[aria-pressed=true]',s);if(b)s.scrollLeft=b.offsetLeft-60});drawR();drawC()}
+let hn=0;addEventListener('hashchange',()=>{hn++;render()});addEventListener('resize',()=>{drawR();drawC()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){if(d.k){pick[d.go.slice(2)]=d.k}if(d.go[0]==='k')seg='hvorfor';location.hash=d.go}
+ else if('back'in d){hn?history.back():location.hash='idag'}
+ else if(d.bk)backup(d.bk)
+ else if(d.more){more[d.more]=1;render(1)}else if(d.day){sel=d.day;render(1)}else if(d.mode){mode=d.mode;render(1)}else if(d.seg){seg=d.seg;render(1);scrollTo(0,0)}else if(d.lig){lig=d.lig;render(1)}
+ else if(d.log){const f=find(location.hash.slice(3)),c=f.c.find(x=>x.k===d.log);draft={t:`${NM[f.h]||f.h} – ${NM[f.a]||f.a}: ${NM[lab(c)]||lab(c)}`,o:n1(c.o,2)};location.hash='spil'}
+ else if(d.set){const i=d.set.lastIndexOf('|');const id=d.set.slice(0,i);save(bets.map(x=>x.id===id?{...x,res:d.set.slice(i+1)}:x));render(1)}
+ else if(d.del){if(d.sure){save(bets.filter(x=>x.id!==d.del));render(1)}else{b.dataset.sure=1;b.textContent='Tryk igen for at slette'}}});
+const KEY='kupon-spil';
+const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x.filter(okB):[]}catch{return[]}};
+const okB=b=>b&&typeof b.id==='string'&&typeof b.t==='string'&&b.odds>1&&b.stake>0&&['åben','vundet','tabt','retur'].includes(b.res);
+function save(L){try{localStorage.setItem(KEY,JSON.stringify(L));bets=[...L].sort((a,b)=>b.at-a.at);return true}catch{const m=$('#b-e');if(m)m.textContent='Kunne ikke gemmes på telefonen.';return false}}
+async function backup(k){const m=$('#bk-m'),t=$('#bk');if(k==='ud'){t.value=JSON.stringify(bets);try{await navigator.clipboard.writeText(t.value);m.textContent=`${bets.length} spil er kopieret.`}catch{t.select();m.textContent='Markér teksten i feltet, og kopiér den.'}return}
+ let x;try{x=JSON.parse(t.value)}catch{}if(!Array.isArray(x)||!x.every(okB)){m.textContent='Teksten er ikke en gyldig kopi. Intet er ændret.';return}
+ const have=new Set(bets.map(b=>b.id)),ny=x.filter(b=>!have.has(b.id)).map(b=>({id:b.id,t:b.t.slice(0,120),odds:+b.odds,stake:+b.stake,d:String(b.d).slice(0,10),at:+b.at||0,res:b.res}));if(save([...bets,...ny])){render(1);$('#bk').value='';$('#bk-m').textContent=`${ny.length} spil er hentet.`}}
+document.addEventListener('change',e=>{if(e.target.id==='pk'){pick[location.hash.slice(3)]=e.target.value;render(1)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.own){own[t.dataset.own]=t.value;const v=parseFloat(t.value.replace(',','.')),x=$(`[data-e="${t.dataset.own}"]`);x.innerHTML=v>1?`<b>${sg(100*(t.dataset.p*v-1))} %</b>`:''}});
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=='bf')return;const g=i=>$('#'+i).value.trim(),o=parseFloat(g('b-o').replace(',','.')),s=parseFloat(g('b-s').replace(',','.'));if(!(o>1)||!(s>0)){$('#b-e').textContent='Odds skal være over 1, og indsatsen over 0.';return}
+ const ok=save([...bets,{id:'b'+Date.now(),t:g('b-t'),odds:o,stake:s,d:iso(),at:Date.now(),res:'åben'}]);if(ok){draft=null;render(1);['b-t','b-o','b-s'].forEach(i=>{const x=$('#'+i);if(x)x.value=''})}});
+function loadHist(){histP??=fetch('data/hist.csv').then(r=>r.text()).then(t=>{const l=t.trim().split('\n'),T=l[0].slice(1).split('|');hist=l.slice(2).map(x=>{const m=row(x);m.d='20'+m.d.slice(0,2)+'-'+m.d.slice(2,4)+'-'+m.d.slice(4);m.h=T[m.h];m.a=T[m.a];return m});render(1)}).catch(()=>{histP=null})}
+function choose(){const k=Object.keys(days).sort(),t=iso();if(!sel||!days[sel])sel=k.includes(t)?t:k.find(d=>d>t)||k.at(-1)||null}
+let sidst=0,dag=iso();
+async function load(){const g=async(f,t)=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return t?r.text():r.json()};
+ const[a,b,c,d,e]=await Promise.all([g('base.json'),g('season.csv',1),g('backtest.json'),g('days.json'),g('facit.json')]);base=a;season=b.trim().split('\n').slice(1).filter(Boolean).map(row);BT=c;days=d.days;info=d;facit=e;dbState='klar';sidst=Date.now();
+ if(dag!==iso()){dag=iso();sel=null}rebuild();choose()}
+bets=read().sort((a,b)=>b.at-a.at);
+load().then(()=>render()).catch(()=>{$('#app').innerHTML=top('Dagens kupon','Data kunne ikke hentes. Tjek din forbindelse, og åbn appen igen.')});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-sidst>6e5)load().then(()=>render(1)).catch(()=>{})});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
